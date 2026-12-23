@@ -1,8 +1,20 @@
 # MasterThesis
-This repository is an R-based data processing and analysis repository for my Master's thesis called "Beyond Screen Time: Self-Reported and Trace-Based Measures of Compulsive TikTok Use".
+This repository is a data processing and analysis repository for my Master's thesis called "Beyond Screen Time: Use Patterns, Self-Reported and Trace-Based Measures of Compulsive TikTok Use".
 
-This thesis investigates how compulsive TikTok use is reflected in users' behavioral patterns, going beyond traditional screen-time measures to examine session duration, time between sessions, and content diversity. By combining self-reported survey responses with anonymized TikTok data donations and video metadata, the study reconstructs users'  platform activity and examines how compulsive use moderates relationships between behavioral engagement measures. In addition, this thesis explores if self-reported and trace-based TikTok use measures show different associations with compulsive use. This repository includes R and Python scripts for data matching, cleaning, session calculation, metadata enrichment, variable calculation, descriptive analysis and hypothesis testing. 
+This thesis investigates how compulsive TikTok use is reflected in users' behavioral patterns, going beyond traditional screen-time measures to examine session duration, time between sessions, and content diversity. By combining self-reported survey responses with anonymized TikTok data donations and enriched metadata, the study reconstructs users'  platform activity and examines how compulsive use moderates relationships between use patterns. As a secondary exploration, this thesis examines whether the gap between self-reported and trace-based daily TikTok use is associated with compulsive TikTok use. This repository includes R and Python scripts for data matching, cleaning, session calculation, metadata enrichment, variable calculation, descriptive analysis and hypothesis testing. 
+
 Please find below all the information necessary to replicate this Master's thesis:
+
+## Research Hypotheses
+
+- **H1:** The negative relationship between session durations and time
+  between sessions is stronger among compulsive TikTok users.
+
+- **H2:** The negative relationship between content diversity and session
+  durations is stronger among compulsive TikTok users.
+
+- **H3:** Higher compulsive TikTok use is associated with a greater gap
+  between self-reported TikTok use and trace-based TikTok use.
 
 ## Repository Structure
 
@@ -20,40 +32,33 @@ MasterThesis/
 |-- 8_model_testing.R
 |
 |-- data_raw/
+|   |-- survey/
+|   `-- donations/
 |
 |-- data_processed/
 |
-`-- results/
-
+|-- results/
+|   |-- descriptives_outputs/
+|   `-- regression_outputs/
+|
+`-- README.md
 ```
 
-### Some notes about the Repository Structure:
+### Folder Descriptions
 
-*data_raw/survey/* contains the raw Qualtrics survey export.
+- `data_raw/survey/`is intended to contain the raw Qualtrics survey export.
 
-*data_raw/donations/* contains the anonymized TikTok JSON data donations from participants.
+- `data_raw/donations/`is intended to contain the anonymized TikTok data donations retrieved from the Tilburg University TikTok Data Donation Pipeline.
 
-*data_processed/* contains datasets generated after cleaning, transforming, and combining the raw data.
+- `data_processed/`contains intermediate and final datasets generated during data cleaning, transformation, enrichment and variable calculation.
 
-*results/* contains the 2 folders inside. *results/descriptives_outputs* contains all figures and tables created for reporting. *results/regression_outputs* contains the results of hypothesis testing.
+- `results/descriptives_outputs/`contains the descriptive statistics, summary tables and figures generated for reporting.
 
-This project uses R and Python for processing TikTok data donations,calculating behavioral variables, enriching video metadata,
-performing descriptive analyses, and testing hypotheses.
+- `results/regression_outputs/`contains the hypothesis testing results and robustness check results.
 
 ### Required R packages:
 
-The following R packages are required:
-
-- dplyr
-- tidyr
-- jsonlite
-- ggplot2
-- gt
-- psych
-- webshot2
-- fixest
-
-Install all required R packages by running:
+Install the required R packages by running the following command in R:
 
 ```r
 install.packages(c(
@@ -70,12 +75,7 @@ install.packages(c(
 
 ### Required Python packages:
 
-The Python metadata enrichment script requires:
-
-- requests
-- beautifulsoup4
-
-Install the required packages using:
+Install the required Python packages by running:
 
 ```bash
 python3 -m pip install requests beautifulsoup4
@@ -89,3 +89,18 @@ python3 -m pip install requests beautifulsoup4
 - An internet connection is required for retrieving TikTok video metadata.
 
 To replicate this study, please clone the repository, install the required packages, maintain the folder structure shown above, and run the R and Python scripts from the project root directory. 
+
+## Data Availability and Reproducibility
+
+The original survey responses, donated TikTok viewing histories and participant-level processed datasets contain potentially sensitive information. To protect participant privacy and confidentiality, the raw datasets are not publicly distributed through this repository.
+
+The availability of publicly accessible TikTok video metadata may change over time. Exact reproduction of the original analyses requires access to the metadata collected during the original research period.
+
+## Author
+
+**ISIL KANYILMAZ**
+
+MSc Marketing Analytics  
+Tilburg School of Economics and Management  
+Tilburg University  
+Fall 2026
