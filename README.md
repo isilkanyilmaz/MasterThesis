@@ -37,10 +37,6 @@ MasterThesis/
 |
 |-- data_processed/
 |
-|-- results/
-|   |-- descriptives_outputs/
-|   `-- regression_outputs/
-|
 `-- README.md
 ```
 
@@ -51,10 +47,6 @@ MasterThesis/
 - `data_raw/donations/`is intended to contain the anonymized TikTok data donations retrieved from the Tilburg University TikTok Data Donation Pipeline.
 
 - `data_processed/`contains intermediate and final datasets generated during data cleaning, transformation, enrichment and variable calculation.
-
-- `results/descriptives_outputs/`contains the descriptive statistics, summary tables and figures generated for reporting.
-
-- `results/regression_outputs/`contains the hypothesis testing results and robustness check results.
 
 ### Required R packages:
 
